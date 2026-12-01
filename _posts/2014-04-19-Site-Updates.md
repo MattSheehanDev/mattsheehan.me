@@ -2,6 +2,7 @@
 title:  "Site Updates"
 date:   2014-04-19 0:04:28
 author: Matt Sheehan
+published: false
 ---
 
 I've made a few updates to the site. Most of which will probably go unnoticed unless you have an extroardinary attention to detail.

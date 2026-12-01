@@ -20,6 +20,7 @@ plugins:
   - jekyll-paginate
   - autoprefixer-rails
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 exclude: [Gemfile, README.md, legacy, deploy, node_modules, yarn.lock, package.json]
 
@@ -31,9 +32,9 @@ exclude: [Gemfile, README.md, legacy, deploy, node_modules, yarn.lock, package.j
 # description: The web hub of all things Matt
 
 contact:
-mailing_address: Cuyahoga Falls, OH
+mailing_address: North Canton, OH
 phone: 330-614-1599
-email: dev@mattsheehan.me
+email: matt-sheehan@outlook.com
 lang: en_US
 
 # Plugin: jekyll-feed
@@ -50,7 +51,7 @@ social:
   links:
     - https://www.github.com/sheehamj13
     - https://www.linkedin.com/in/matt-sheehan-4b209259/
-    - https://www.goodreads.com/matt_sheehan
+    - https://app.thestorygraph.com/profile/matthewsheehan
     - https://twitter.com/MattSheehanDev
 
 # rss_title: Matt Sheehan

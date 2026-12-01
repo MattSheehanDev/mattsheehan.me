@@ -1,6 +1,7 @@
 ---
 title:	"Ellsworth Toohey"
 date:	2015-09-23
+published: false
 ---
 
 Bernie Sanders reminds be of Ellsworth Toohey from *The Fountainhead*. And if you've never read *The Fountainhead*, Mr. Toohey was the villain. The vanguard of equality and love, or so he says. That government should be the great equalizer and that the people who have risked success don't deserve it.

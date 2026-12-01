@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quest Log — Matt Sheehan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14201c;
+      --muted: #51665c;
+      --panel: #f4fbf7;
+      --sky: #dff3ea;
+      --mint: #1a8f69;
+      --mint-deep: #0e6147;
+      --mint-soft: #d5f0e4;
+      --warm: #e59a4a;
+      --warm-soft: #f8e4c4;
+      --line: #b7d4c5;
+      --blue: #3d7eb8;
+      --blue-soft: #d6e8f6;
+      --rose: #c45c4a;
+      --rose-soft: #f6ddd8;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Outfit, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, var(--sky) 0%, var(--panel) 28%, var(--panel) 100%);
+      min-height: 100vh;
+    }
+    .proposal-bar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding: 0.6rem 1.2rem;
+      background: rgba(223,243,234,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .proposal-bar a { color: var(--mint-deep); text-decoration: none; }
+    .nav-mocks { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+    .shell {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: minmax(16rem, 19rem) 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .shell { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: #fff;
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      opacity: 0;
+      animation: rise 0.75s ease forwards;
+    }
+    .party { animation-delay: 0.05s; position: sticky; top: 3.4rem; }
+    @media (max-width: 880px) { .party { position: static; } }
+    .main-col { display: flex; flex-direction: column; gap: 1.35rem; animation-delay: 0.12s; }
+    .main-col.panel { opacity: 1; animation: none; border: none; box-shadow: none; background: transparent; }
+    .main-col > .panel { opacity: 0; animation: rise 0.75s ease forwards; }
+    .main-col > .panel:nth-child(1) { animation-delay: 0.12s; }
+    .main-col > .panel:nth-child(2) { animation-delay: 0.2s; }
+    .main-col > .panel:nth-child(3) { animation-delay: 0.28s; }
+    .main-col > .panel:nth-child(4) { animation-delay: 0.36s; }
+
+    /* —— Character sheet —— */
+    .party-head {
+      display: flex; gap: 0.9rem; align-items: center;
+      padding: 1rem;
+      border-bottom: 3px solid var(--ink);
+      background: var(--sky);
+    }
+    .party-head img {
+      width: 4.75rem; height: 4.75rem;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .party-head h1 {
+      font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
+    }
+    .party-head .class {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem; color: var(--mint-deep); margin-top: 0.3rem; line-height: 1.35;
+    }
+    .status-row {
+      display: flex; flex-wrap: wrap; gap: 0.35rem;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+      background: #fafdfb;
+    }
+    .pill {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.65rem; font-weight: 500;
+      border: 2px solid var(--ink);
+      padding: 0.15rem 0.4rem;
+      background: var(--mint-soft);
+    }
+    .pill.open { background: var(--warm-soft); }
+    .pill.loc { background: var(--blue-soft); }
+
+    .stat {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--line);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+    }
+    .stat-label {
+      display: flex; justify-content: space-between;
+      font-weight: 500; margin-bottom: 0.3rem;
+    }
+    .bar {
+      height: 10px; background: #e5efe9; border: 2px solid var(--ink);
+    }
+    .bar > span { display: block; height: 100%; background: var(--mint); }
+    .bar.ship > span { width: 90%; }
+    .bar.systems > span { width: 85%; background: var(--blue); }
+    .bar.design > span { width: 72%; background: var(--warm); }
+    .bar.write > span { width: 68%; background: var(--rose); }
+
+    .loadout, .inventory, .contact-block {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.55rem; font-weight: 500;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      border: 2px solid var(--ink);
+      padding: 0.2rem 0.4rem;
+      background: #fff;
+      font-weight: 500;
+    }
+    .inventory a, .contact-block a {
+      display: block;
+      color: var(--ink); text-decoration: none; font-weight: 700;
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.92rem;
+    }
+    .inventory a:last-child, .contact-block a:last-child { border-bottom: none; }
+    .inventory a:hover, .contact-block a:hover { color: var(--mint-deep); }
+    .inventory a::before, .contact-block a::before {
+      content: "▸ ";
+      color: var(--warm);
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    .cta-hire {
+      display: block;
+      margin: 0.85rem 1rem 0;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      background: var(--ink);
+      padding: 0.75rem 0.85rem;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      transition: background 0.2s ease;
+    }
+    .cta-hire:hover { background: var(--mint-deep); }
+
+    .walker {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.75rem 1rem; margin-top: 0.85rem;
+      border-top: 3px solid var(--ink); background: var(--sky);
+      font-family: "IBM Plex Mono", monospace; font-size: 0.65rem; color: var(--muted);
+    }
+    .walker img {
+      height: 2.35rem; width: auto;
+      image-rendering: pixelated;
+      animation: walk 0.8s steps(2) infinite;
+    }
+
+    /* —— Main panels —— */
+    .log-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      border-bottom: 3px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+    .log-head h2 { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; }
+    .log-head .count {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; color: var(--warm);
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 0;
+      border-bottom: 3px solid var(--ink);
+      background: var(--sky);
+    }
+    .tabs button {
+      font-family: Outfit, sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: none;
+      border-right: 2px solid var(--ink);
+      background: transparent;
+      color: var(--muted);
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+    }
+    .tabs button:last-child { border-right: none; }
+    .tabs button:hover { color: var(--ink); background: rgba(255,255,255,0.5); }
+    .tabs button.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: inset 0 -3px 0 var(--mint);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .quest {
+      padding: 1.15rem 1.2rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .quest:last-child { border-bottom: none; }
+    .quest .meta {
+      display: flex; flex-wrap: wrap; gap: 0.45rem 0.65rem; align-items: center;
+      font-family: "IBM Plex Mono", monospace; font-size: 0.68rem;
+      color: var(--muted); margin-bottom: 0.45rem;
+    }
+    .badge {
+      border: 2px solid var(--ink);
+      padding: 0.1rem 0.4rem;
+      font-weight: 500;
+      background: var(--mint-soft);
+      color: var(--mint-deep);
+    }
+    .badge.active { background: var(--warm-soft); color: #7a4e12; }
+    .badge.side { background: var(--blue-soft); color: #1e4f78; }
+    .badge.rare { background: var(--rose-soft); color: #7a3228; }
+    .quest h3 {
+      font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em;
+      margin-bottom: 0.35rem; line-height: 1.2;
+    }
+    .quest h3 a { color: inherit; text-decoration: none; }
+    .quest h3 a:hover { color: var(--mint-deep); }
+    .quest .role {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem; font-weight: 500;
+      color: var(--mint-deep); margin-bottom: 0.5rem;
+    }
+    .quest p { color: var(--muted); line-height: 1.5; font-size: 0.98rem; margin-bottom: 0.65rem; }
+    .quest p:last-child { margin-bottom: 0; }
+
+    .objectives {
+      list-style: none;
+      margin-top: 0.35rem;
+      display: grid; gap: 0.35rem;
+    }
+    .objectives li {
+      font-size: 0.9rem;
+      padding-left: 1.35rem;
+      position: relative;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .objectives li::before {
+      position: absolute; left: 0; top: 0.05rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+    }
+    .objectives li.done::before { content: "✓"; color: var(--mint-deep); }
+    .objectives li.now::before { content: "●"; color: var(--warm); }
+    .objectives li.locked::before { content: "○"; color: var(--muted); }
+    .objectives li.locked { color: var(--muted); }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+      gap: 0.65rem;
+      padding: 1.1rem;
+    }
+    .skill-card {
+      border: 2px solid var(--ink);
+      padding: 0.75rem;
+      background: #fafdfb;
+    }
+    .skill-card h4 {
+      font-size: 0.85rem; font-weight: 800; margin-bottom: 0.25rem;
+      letter-spacing: -0.01em;
+    }
+    .skill-card p {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.65rem; color: var(--muted); line-height: 1.35;
+    }
+    .skill-card .lvl {
+      margin-top: 0.45rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.65rem; font-weight: 500;
+      color: var(--mint-deep);
+    }
+
+    .note {
+      margin: 0 1.1rem 1.1rem;
+      padding: 0.75rem 0.85rem;
+      border: 2px dashed var(--ink);
+      background: var(--warm-soft);
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #5a3d14;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes walk {
+      from { transform: translateX(0); }
+      to { transform: translateX(-4px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal-bar">
+    <strong>Proposal 9 · Quest Log</strong>
+    <nav class="nav-mocks">
+      <a href="index.html">All</a>
+      <a href="pixel-porch.html">Porch</a>
+      <a href="pixel-billboard.html">Billboard</a>
+      <a href="quest-log.html">Quest</a>
+      <a href="sun-porch.html">Sun</a>
+    </nav>
+  </div>
+
+  <div class="shell">
+    <!-- Character sheet -->
+    <aside class="panel party">
+      <div class="party-head">
+        <img src="porch-hero.jpg" alt="Matt Sheehan">
+        <div>
+          <h1>Matt Sheehan</h1>
+          <p class="class">Software Developer<br>Planet DDS · Ohio</p>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <span class="pill open">● Open to chat</span>
+        <span class="pill loc">Ohio / remote-friendly</span>
+        <span class="pill">Est. 2013</span>
+      </div>
+
+      <div class="stat">
+        <div class="stat-label"><span>Shipping</span><span>90</span></div>
+        <div class="bar ship"><span></span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label"><span>Systems</span><span>85</span></div>
+        <div class="bar systems"><span></span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label"><span>Design sense</span><span>72</span></div>
+        <div class="bar design"><span></span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label"><span>Writing</span><span>68</span></div>
+        <div class="bar write"><span></span></div>
+      </div>
+
+      <div class="loadout">
+        <h2 class="section-label">Loadout</h2>
+        <div class="tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">C#</span>
+          <span class="tag">SQL</span>
+          <span class="tag">.NET</span>
+          <span class="tag">React</span>
+          <span class="tag">Cloud</span>
+          <span class="tag">APIs</span>
+          <span class="tag">DX</span>
+        </div>
+      </div>
+
+      <div class="inventory">
+        <h2 class="section-label">Inventory</h2>
+        <a href="https://github.com/MattSheehanDev">GitHub</a>
+        <a href="https://www.linkedin.com/in/matt-sheehan-4b209259/">LinkedIn</a>
+        <a href="#">Résumé (PDF)</a>
+        <a href="mailto:matt@mattsheehan.dev">matt@mattsheehan.dev</a>
+      </div>
+
+      <a class="cta-hire" href="mailto:matt@mattsheehan.dev">Start a campaign →</a>
+
+      <div class="walker">
+        <span>party member online</span>
+        <img src="../assets/images/megamanwalking.png" alt="">
+      </div>
+    </aside>
+
+    <!-- Career log -->
+    <div class="main-col panel">
+      <section class="panel" id="campaigns">
+        <div class="log-head">
+          <h2>Career Quest Log</h2>
+          <span class="count">1 active · campaigns</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Career sections">
+          <button type="button" class="active" data-tab="campaigns-panel" role="tab" aria-selected="true">Campaigns</button>
+          <button type="button" data-tab="side-panel" role="tab" aria-selected="false">Side Quests</button>
+          <button type="button" data-tab="skills-panel" role="tab" aria-selected="false">Skill Tree</button>
+        </div>
+
+        <div id="campaigns-panel" class="tab-panel active" role="tabpanel">
+          <p class="note">Placeholder role details — swap in your real dates, stack, and wins. Structure is the pitch.</p>
+
+          <article class="quest">
+            <div class="meta">
+              <span class="badge active">ACTIVE</span>
+              <time datetime="2018">2018 → present</time>
+              <span>Main campaign</span>
+            </div>
+            <h3>Planet DDS</h3>
+            <p class="role">Software Developer · dental practice software</p>
+            <p>Building and shipping product that clinics run on daily — reliable systems, clear UX, fewer fires.</p>
+            <ul class="objectives">
+              <li class="done">Ship features end-to-end with product &amp; design</li>
+              <li class="done">Own services that stay up when Mondays get weird</li>
+              <li class="now">Level up platform quality &amp; developer experience</li>
+              <li class="locked">Next boss: still writing this one…</li>
+            </ul>
+          </article>
+
+          <article class="quest">
+            <div class="meta">
+              <span class="badge">CLEARED</span>
+              <time datetime="2013">~2013 → 2018</time>
+              <span>Early game</span>
+            </div>
+            <h3>Earlier campaigns</h3>
+            <p class="role">Software developer · Ohio</p>
+            <p>Post-grad grind: learning how teams actually ship, what “done” means, and which hills are worth dying on.</p>
+            <ul class="objectives">
+              <li class="done">Graduate and join the craft for real</li>
+              <li class="done">Find the fun in serious software</li>
+              <li class="done">Write in public (this site)</li>
+            </ul>
+          </article>
+
+          <article class="quest">
+            <div class="meta">
+              <span class="badge">CLEARED</span>
+              <time datetime="2013-05">2013</time>
+              <span>Tutorial island</span>
+            </div>
+            <h3>Graduation</h3>
+            <p class="role">Quest complete · enter the industry</p>
+            <p>Walked out of school and into the work. The save file starts here.</p>
+          </article>
+        </div>
+
+        <div id="side-panel" class="tab-panel" role="tabpanel">
+          <article class="quest">
+            <div class="meta">
+              <span class="badge side">SIDE</span>
+              <span class="badge rare">RARE</span>
+              <time datetime="2015-06-29">2015</time>
+            </div>
+            <h3><a href="#">MsLisp</a></h3>
+            <p class="role">Personal project · language implementation</p>
+            <p>Built a small Lisp to understand the larger one. Side quest with permanent INT buff.</p>
+          </article>
+          <article class="quest">
+            <div class="meta">
+              <span class="badge side">SIDE</span>
+              <time datetime="2016-04-06">2016</time>
+            </div>
+            <h3><a href="#">Everything I Know About Choosing Colors</a></h3>
+            <p class="role">Writing · design craft</p>
+            <p>Documented how I pick palettes that survive past the first mock — transferable loot for product work.</p>
+          </article>
+          <article class="quest">
+            <div class="meta">
+              <span class="badge side">SIDE</span>
+              <time datetime="2015-12-23">2015</time>
+            </div>
+            <h3><a href="#">Design, Part 1</a></h3>
+            <p class="role">Writing · principles</p>
+            <p>Starting principles for work that feels considered instead of decorated.</p>
+          </article>
+          <article class="quest">
+            <div class="meta">
+              <span class="badge side">SIDE</span>
+              <time datetime="2015-09-17">2015</time>
+            </div>
+            <h3><a href="#">Better Writing</a></h3>
+            <p class="role">Writing · communication</p>
+            <p>Practice for clear thinking — the same muscle as good pull requests and design docs.</p>
+          </article>
+          <article class="quest">
+            <div class="meta">
+              <span class="badge side">SIDE</span>
+              <span>Ongoing</span>
+            </div>
+            <h3>mattsheehan.me</h3>
+            <p class="role">Personal site · public notebook</p>
+            <p>Home base for experiments, essays, and proof that I finish things (usually).</p>
+          </article>
+        </div>
+
+        <div id="skills-panel" class="tab-panel" role="tabpanel">
+          <div class="skill-grid">
+            <div class="skill-card">
+              <h4>Backend &amp; APIs</h4>
+              <p>Services, data, contracts that other humans can trust.</p>
+              <p class="lvl">LVL ★★★★☆</p>
+            </div>
+            <div class="skill-card">
+              <h4>Product engineering</h4>
+              <p>Ship with design &amp; PM — not just ticket tennis.</p>
+              <p class="lvl">LVL ★★★★☆</p>
+            </div>
+            <div class="skill-card">
+              <h4>Frontend craft</h4>
+              <p>Interfaces that feel intentional under real use.</p>
+              <p class="lvl">LVL ★★★☆☆</p>
+            </div>
+            <div class="skill-card">
+              <h4>Developer experience</h4>
+              <p>Tools, clarity, fewer foot-guns for the next person.</p>
+              <p class="lvl">LVL ★★★★☆</p>
+            </div>
+            <div class="skill-card">
+              <h4>Design taste</h4>
+              <p>Color, type, hierarchy — see also: this mock.</p>
+              <p class="lvl">LVL ★★★☆☆</p>
+            </div>
+            <div class="skill-card">
+              <h4>Writing</h4>
+              <p>Essays, docs, and explaining the weird parts.</p>
+              <p class="lvl">LVL ★★★☆☆</p>
+            </div>
+            <div class="skill-card">
+              <h4>Lisp affinity</h4>
+              <p>Optional prestige class. Unlocks deep weirdness.</p>
+              <p class="lvl">LVL ★★☆☆☆</p>
+            </div>
+            <div class="skill-card">
+              <h4>Ohio endurance</h4>
+              <p>Winters, lake-effect, shipping anyway.</p>
+              <p class="lvl">LVL ★★★★★</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="log-head">
+          <h2>Party invite</h2>
+          <span class="count">recruiting?</span>
+        </div>
+        <article class="quest">
+          <div class="meta">
+            <span class="badge active">AVAILABLE</span>
+            <span>Co-op / full-time / interesting problems</span>
+          </div>
+          <h3>Looking for the next good campaign</h3>
+          <p>I like product-minded engineering: clear problems, sharp teammates, software people actually use. If that sounds like your guild, ping me.</p>
+          <ul class="objectives">
+            <li class="now">Email matt@mattsheehan.dev</li>
+            <li class="now">Or find me on LinkedIn / GitHub</li>
+            <li class="locked">Boss fight optional</li>
+          </ul>
+        </article>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tabs button");
+    const panels = document.querySelectorAll(".tab-panel");
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        panels.forEach((p) => p.classList.toggle("active", p.id === btn.dataset.tab));
+      });
+    });
+  </script>
+</body>
+</html>

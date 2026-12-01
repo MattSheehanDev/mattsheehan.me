@@ -11,13 +11,13 @@ layout: default
     {% endif %}
 {% endcapture %}
 
-{% if page contains 'processing' %}
-<script type="text/javascript" src="{{ site.url }}/assets/script/processing_min.js"></script>
+{% if page.processing %}
+<script type="text/javascript" src="{{ '/assets/script/processing_min.js' | relative_url }}"></script>
 {% endif %}
 
 <div class="post">
-    <h2 class="title">{{ headliner }}</h2>
     <span class="date">{{ page.date | date: "%B %-d, %Y" }}</span>
+    <h2 class="title">{{ headliner }}</h2>
 
     <div class="content">
         {{ content }}

@@ -14,7 +14,7 @@ I decided it'd be fun and more concrete to implement what I learned myself, so I
 
 If you want to view the demo (below), make sure you navigate to the full post page by clicking the title above (if you haven't already).
 
-<canvas width="100%" height="100%" data-processing-sources="{{ site.url }}/projects/parabolic_arc/parabolic_arc.pde {{ site.url }}/projects/parabolic_arc/parabolic_controls.pde">
+<canvas width="640" height="360" data-processing-sources="{{ '/projects/parabolic_arc/parabolic_arc.pde' | relative_url }} {{ '/projects/parabolic_arc/parabolic_controls.pde' | relative_url }}">
 </canvas>
 
 

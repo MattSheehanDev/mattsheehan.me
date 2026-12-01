@@ -1,6 +1,7 @@
 ---
 title:	"Writing"
 date:	2015-09-17
+published: false
 ---
 
 *__TL;DR__: I want to be better at writing.*

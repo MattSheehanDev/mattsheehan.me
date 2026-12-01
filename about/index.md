@@ -3,21 +3,18 @@ title: Colophon
 ---
 
 
-###### Developer ######
-Matthew Sheehan
+###### Product Engineering ######
+Matt Sheehan, at Planet DDS. North Canton, Ohio.
 
-###### Site Info ######
-Last upated 2016-04-24
+###### Site ######
+Last updated 2026-11-30.
 
-Made in Ohio
+The portrait is a drawing, cut out as a sticker and set on paper. Built with Jekyll.
 
 ###### Typography ######
-The header and title fonts are _Open Sans_, _Helvetica Neue_, and the system sans-serif font.
-
-The paragraph fonts are _Noto Serif_, _Georgia_, and the system serif font.
+Titles are set in _Fraunces_. Paragraphs are set in _Outfit_.
 
 The code fonts are _Consolas_, _Liberation Mono_, _Menlo_, _Courier_, and the system monospace font.
 
 ###### Ping ######
-[matt@mattsheehan.dev](mailto:matt@mattsheehan.dev)
-
+[matt-sheehan@outlook.com](mailto:matt-sheehan@outlook.com)

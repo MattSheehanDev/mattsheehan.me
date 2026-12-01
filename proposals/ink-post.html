@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choosing Colors — Ink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #070706;
+      --cream: #f3ecdf;
+      --muted: #a39a8c;
+      --olive: #c5ce96;
+      --line: rgba(243, 236, 223, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: Outfit, sans-serif;
+      color: var(--cream);
+      background: var(--ink);
+      min-height: 100vh;
+    }
+    a { color: var(--olive); }
+    .proposal-bar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding: 0.6rem 1.2rem;
+      background: rgba(7, 7, 6, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .proposal-bar a { color: var(--olive); text-decoration: none; }
+    .nav-mocks { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+    .mast {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 1.4rem 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .brand img {
+      width: 2.6rem;
+      height: 2.6rem;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 50%;
+      background: #000;
+    }
+    .mast .back {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      text-decoration: none;
+    }
+
+    article {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 2.4rem 1.5rem 3rem;
+    }
+    .eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 650;
+      font-size: clamp(2.2rem, 5vw, 3.3rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+    }
+    .disclaimer {
+      font-family: Fraunces, Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--olive);
+      font-size: 1.15rem;
+      margin-bottom: 1.4rem;
+    }
+    article p {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: #e7e0d2;
+      margin-bottom: 1.15rem;
+    }
+    h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 650;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      margin: 2.2rem 0 0.85rem;
+    }
+    code {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.86em;
+      color: var(--olive);
+      background: rgba(197, 206, 150, 0.1);
+      padding: 0.08em 0.35em;
+      border-radius: 4px;
+    }
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 0.3rem 0 1.4rem;
+    }
+    .swatch {
+      min-width: 8.5rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .swatch i {
+      display: block;
+      height: 3.4rem;
+    }
+    .swatch span {
+      display: block;
+      padding: 0.45rem 0.6rem 0.55rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .note {
+      border-left: 2px solid var(--olive);
+      padding-left: 1rem;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 1.2rem 0 1.4rem;
+    }
+
+    .pager {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.2rem;
+    }
+    .pager a {
+      text-decoration: none;
+      color: var(--cream);
+    }
+    .pager a:hover { color: var(--olive); }
+    .pager small {
+      display: block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .pager strong {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+    .pager .next { text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="proposal-bar">
+    <strong>Proposal 12 · Ink · post</strong>
+    <nav class="nav-mocks">
+      <a href="index.html">All</a>
+      <a href="ink.html">Ink</a>
+      <a href="panel.html">Panel</a>
+      <a href="sticker.html">Sticker</a>
+    </nav>
+  </div>
+
+  <header class="mast">
+    <a class="brand" href="ink.html">
+      <img src="caricature.png?v=3" alt="">
+      <span>Matt Sheehan</span>
+    </a>
+    <a class="back" href="ink.html#writing">← writing</a>
+  </header>
+
+  <article>
+    <p class="eyebrow">Apr 6, 2016</p>
+    <h1>(Almost) Everything I Know About Choosing Colors</h1>
+    <p class="disclaimer">Disclaimer: It’s not a lot.</p>
+    <p>The reason I’m not writing everything I know about choosing colors is that I only spend about two minutes proofreading, so the shorter an essay is, the more errors I can catch. I’m sure, though, that if I had written everything and been born with more patience, I could have gone on for at least another paragraph or two.</p>
+
+    <h2>Use HSL, not hex or RGB</h2>
+    <p>Hex like <code>#F938AD</code> and RGB like <code>rgb(212, 50, 185)</code> tell you how much red, green, and blue is in a color. Unless you’re a pixel, that red-y-ness doesn’t mean much. Shift the red and you no longer have the same color. It’s like mixing paint: too far and you get poop brown.</p>
+    <div class="swatches">
+      <div class="swatch"><i style="background:#F938AD"></i><span>#F938AD</span></div>
+      <div class="swatch"><i style="background:rgb(212,50,185)"></i><span>rgb(212, 50, 185)</span></div>
+    </div>
+    <p>HSL is closer to how people think. Set the hue, then play with saturation and brightness, and you still have a variation of the color you started with. A greener green. A brighter green. No direct path to poop brown, unless you set the hue to brown.</p>
+    <div class="swatches">
+      <div class="swatch"><i style="background:hsl(140, 35%, 42%)"></i><span>hsl(140, 35%, 42%)</span></div>
+      <div class="swatch"><i style="background:hsl(140, 70%, 42%)"></i><span>more saturated</span></div>
+      <div class="swatch"><i style="background:hsl(140, 35%, 68%)"></i><span>brighter</span></div>
+    </div>
+
+    <h2>Never use pure black</h2>
+    <p>Facebook’s blue is obvious. The background grey is less obvious: it isn’t grey, it’s blue-grey. <code>hsl(225, 10%, 92%)</code>. Start at the top of the wheel, go 225 degrees, land on blue, then take that down to 10% saturation and 92% brightness.</p>
+    <p>Crank any color’s brightness to 100% and you get white. Turn it to 0% and you get black, whatever the hue. So instead of pairing a blue with <code>rgb(180, 180, 180)</code>, take the same blue, lower the saturation, and raise the brightness.</p>
+    <div class="swatches">
+      <div class="swatch"><i style="background:hsl(225, 55%, 48%)"></i><span>the blue</span></div>
+      <div class="swatch"><i style="background:rgb(180,180,180)"></i><span>flat grey</span></div>
+      <div class="swatch"><i style="background:hsl(225, 10%, 92%)"></i><span>hsl(225, 10%, 92%)</span></div>
+    </div>
+    <p class="note">There are probably dozens of well-paid designers at Facebook who put a lot of thought into those choices. You’d never be able to tell, which is the point. Simple, not flashy.</p>
+
+    <h2>Keep the scheme to two colors</h2>
+    <p>A guideline, not a law: one primary, and a splash of a complement. Greys and variations of the primary don’t count as extra colors. Pick the complement by opening Paletton, choosing the primary, and clicking add complementary. There’s a reason two colors complement each other. There’s also a service that will just do it.</p>
+  </article>
+
+  <nav class="pager">
+    <a href="ink-post.html">
+      <small>Previous</small>
+      <strong>Better Writing</strong>
+    </a>
+    <a class="next" href="ink.html#writing">
+      <small>Next</small>
+      <strong>Books</strong>
+    </a>
+  </nav>
+</body>
+</html>

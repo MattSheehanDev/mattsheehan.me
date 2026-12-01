@@ -3,8 +3,28 @@
 
 {% include meta.html %}
 
-<body>
+<body class="{% if page.url == '/' %}home-page{% endif %}">
 
+    <svg class="sticker-filter" aria-hidden="true">
+        <filter id="sticker-edge" x="-12%" y="-12%" width="124%" height="124%">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="dilated"/>
+            <feFlood flood-color="#ffffff" result="flood"/>
+            <feComposite in="flood" in2="dilated" operator="in" result="outline"/>
+            <feMerge>
+                <feMergeNode in="outline"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <filter id="mini-sticker" x="-25%" y="-25%" width="150%" height="150%">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="dilated"/>
+            <feFlood flood-color="#ffffff" result="flood"/>
+            <feComposite in="flood" in2="dilated" operator="in" result="outline"/>
+            <feMerge>
+                <feMergeNode in="outline"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </svg>
 
     {% include articles/header.html %}
 

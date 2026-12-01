@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel — Matt Sheehan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #161616;
+      --paper: #efe6d4;
+      --card: #fffdf6;
+      --muted: #5e574c;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Outfit, sans-serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(22, 22, 22, 0.16) 0.7px, transparent 0.8px);
+      background-size: 6px 6px;
+      min-height: 100vh;
+    }
+    .proposal-bar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding: 0.6rem 1.2rem;
+      background: rgba(239, 230, 212, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--ink);
+      font-size: 0.75rem; font-weight: 700;
+    }
+    .proposal-bar a { color: var(--ink); text-decoration: none; }
+    .nav-mocks { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+    .page {
+      max-width: 70rem;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+    }
+    .mast {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      border-bottom: 4px solid var(--ink);
+      padding-bottom: 0.7rem;
+      margin-bottom: 1.1rem;
+      opacity: 0;
+      animation: rise 0.7s ease forwards;
+    }
+    .issue {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .mast h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.9;
+    }
+
+    .spread {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 1.1rem;
+      align-items: stretch;
+    }
+    @media (max-width: 800px) {
+      .spread { grid-template-columns: 1fr; }
+      .mast { flex-direction: column; align-items: flex-start; }
+    }
+
+    .aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      border: 4px solid var(--ink);
+      background: var(--card);
+      box-shadow: 7px 7px 0 var(--ink);
+      padding: 1.25rem 1.2rem 1.1rem;
+      opacity: 0;
+      animation: rise 0.8s ease 0.08s forwards;
+    }
+    .aside p {
+      font-size: 1.15rem;
+      line-height: 1.45;
+      margin: 0.85rem 0 1.25rem;
+    }
+    .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .links a {
+      border: 2px solid var(--ink);
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.6rem;
+      background: #fff;
+    }
+    .links a:hover { background: var(--ink); color: var(--paper); }
+    .aside .meta {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .panel {
+      position: relative;
+      background: #000;
+      border: 4px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--ink);
+      min-height: 28rem;
+      overflow: hidden;
+      opacity: 0;
+      animation: rise 0.8s ease 0.14s forwards;
+    }
+    .panel img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      min-height: 28rem;
+    }
+    .balloon {
+      position: absolute;
+      left: 1rem;
+      top: 1.1rem;
+      max-width: 13.5rem;
+      background: #fff;
+      border: 3px solid #111;
+      border-radius: 16px;
+      padding: 0.7rem 0.85rem 0.75rem;
+      font-family: "Patrick Hand", cursive;
+      font-size: 1.28rem;
+      line-height: 1.15;
+      color: #161616;
+    }
+    .balloon::before,
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 1.6rem;
+      border-style: solid;
+      border-color: transparent;
+    }
+    .balloon::before {
+      bottom: -16px;
+      border-width: 16px 14px 0 0;
+      border-top-color: #111;
+    }
+    .balloon::after {
+      bottom: -11px;
+      left: 1.75rem;
+      border-width: 13px 11px 0 0;
+      border-top-color: #fff;
+    }
+
+    .strip-label {
+      margin: 1.6rem 0 0.7rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.7rem;
+    }
+    @media (max-width: 900px) { .strip { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .strip { grid-template-columns: 1fr; } }
+    .strip a {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 8.5rem;
+      padding: 0.75rem 0.8rem;
+      background: var(--card);
+      color: inherit;
+      text-decoration: none;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease, background 0.15s ease;
+    }
+    .strip a.visible { opacity: 1; transform: none; }
+    .strip a:hover { background: #fff; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .strip time {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+    }
+    .strip strong {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal-bar">
+    <strong>Proposal 13 · Panel</strong>
+    <nav class="nav-mocks">
+      <a href="index.html">All</a>
+      <a href="ink.html">Ink</a>
+      <a href="panel.html">Panel</a>
+      <a href="sticker.html">Sticker</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    <header class="mast">
+      <p class="issue">Daily strip · Ohio</p>
+      <h1>Matt Sheehan</h1>
+    </header>
+
+    <div class="spread">
+      <div class="aside">
+        <div>
+          <p class="issue">Fig. 1 — the drawing</p>
+          <p>The black square is already a comic panel. The open ink on the left is room for a balloon, and the writing continues in the next frames.</p>
+          <div class="links">
+            <a href="#writing">Writing</a>
+            <a href="https://github.com/sheehamj13">GitHub</a>
+            <a href="https://www.linkedin.com/in/matt-sheehan-4b209259/">LinkedIn</a>
+          </div>
+        </div>
+        <p class="meta">mattsheehan.me</p>
+      </div>
+
+      <figure class="panel">
+        <img src="caricature.jpg" alt="Caricature of Matt Sheehan">
+        <div class="balloon">Software developer. I write about color, design, and the occasional lisp.</div>
+      </figure>
+    </div>
+
+    <p class="strip-label" id="writing">Next frames · recent writing</p>
+    <div class="strip">
+      <a href="#"><time>APR 6, 2016</time><strong>Everything I Know About Choosing Colors</strong></a>
+      <a href="#"><time>JAN 9, 2016</time><strong>Books</strong></a>
+      <a href="#"><time>DEC 23, 2015</time><strong>Design, Part 1</strong></a>
+      <a href="#"><time>SEP 17, 2015</time><strong>Better Writing</strong></a>
+      <a href="#"><time>JUN 29, 2015</time><strong>MsLisp</strong></a>
+    </div>
+  </div>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".strip a").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

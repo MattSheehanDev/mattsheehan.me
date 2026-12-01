@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Desk — Matt Sheehan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #15202b;
+      --muted: #5a6a7a;
+      --paper: #f4f6f8;
+      --wash: #e8eef3;
+      --line: #cfd8e2;
+      --accent: #2f5d8c;
+      --accent-soft: #d6e4f0;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "IBM Plex Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 90% 55% at 0% -5%, var(--wash) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 100% 10%, #edf1f5 0%, transparent 45%),
+        var(--paper);
+      min-height: 100vh;
+    }
+    .proposal-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1.25rem;
+      background: rgba(244, 246, 248, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.8rem;
+    }
+    .proposal-bar strong { font-weight: 600; }
+    .proposal-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .proposal-bar a:hover { text-decoration: underline; }
+    .nav-mocks { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+
+    .hero {
+      min-height: calc(100vh - 2.6rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem 1.5rem 4rem;
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+    .brand {
+      opacity: 0;
+      animation: rise 0.9s ease forwards;
+    }
+    .brand h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2.75rem, 8vw, 4.25rem);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 1.25rem;
+      color: var(--ink);
+    }
+    .tagline {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      max-width: 22rem;
+      margin-bottom: 1.75rem;
+      opacity: 0;
+      animation: rise 0.9s ease 0.15s forwards;
+    }
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: rise 0.9s ease 0.3s forwards;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.15rem;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .cta:hover { background: var(--accent); transform: translateY(-1px); }
+    .cta-ghost {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .cta-ghost:hover { color: var(--accent); }
+
+    .stream {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+    .stream-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+    .stream-head h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .stream-head a {
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      gap: 1rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--line);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    article.visible { opacity: 1; transform: none; }
+    @media (max-width: 560px) {
+      article { grid-template-columns: 1fr; gap: 0.35rem; }
+    }
+    .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-top: 0.35rem;
+    }
+    article h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+    article h3 a {
+      color: inherit;
+      text-decoration: none;
+    }
+    article h3 a:hover { color: var(--accent); }
+    article p {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 36rem;
+    }
+    .pinned {
+      background: var(--accent-soft);
+      margin: 0 -0.75rem;
+      padding: 1.35rem 0.75rem;
+      border-bottom: none;
+    }
+    .pinned .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal-bar">
+    <strong>Proposal 1 · Signal Desk</strong>
+    <nav class="nav-mocks">
+      <a href="index.html">All</a>
+      <a href="signal-desk.html">Signal</a>
+      <a href="workbench.html">Workbench</a>
+      <a href="archive-atlas.html">Atlas</a>
+      <a href="green-tin.html">Tin</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="brand">
+      <h1>Matt Sheehan</h1>
+    </div>
+    <p class="tagline">Software developer in Ohio. Notes on building, books, and whatever else sticks.</p>
+    <div class="cta-row">
+      <a class="cta" href="#writing">Read the journal →</a>
+      <a class="cta-ghost" href="#">About</a>
+    </div>
+  </section>
+
+  <section class="stream" id="writing">
+    <div class="stream-head">
+      <h2>Writing</h2>
+      <a href="#">Archives</a>
+    </div>
+
+    <article class="pinned">
+      <div class="meta">Pinned</div>
+      <div>
+        <span class="badge">Always</span>
+        <h3><a href="#">Quod Scripsi, Scripsi</a></h3>
+        <p>What I have written, I have written.</p>
+      </div>
+    </article>
+
+    <article>
+      <div class="meta">Apr 6, 2016</div>
+      <div>
+        <h3><a href="#">Everything I Know About Choosing Colors</a></h3>
+        <p>A practical walk through how I pick palettes that hold up past the first mock.</p>
+      </div>
+    </article>
+    <article>
+      <div class="meta">Jan 9, 2016</div>
+      <div>
+        <h3><a href="#">Books</a></h3>
+        <p>What I read last year, and what it changed about how I work.</p>
+      </div>
+    </article>
+    <article>
+      <div class="meta">Dec 23, 2015</div>
+      <div>
+        <h3><a href="#">Design, Part 1</a></h3>
+        <p>Starting principles for making things that feel considered instead of decorated.</p>
+      </div>
+    </article>
+    <article>
+      <div class="meta">Sep 17, 2015</div>
+      <div>
+        <h3><a href="#">Better Writing</a></h3>
+        <p>Cutting fluff, finding the sentence that actually carries the idea.</p>
+      </div>
+    </article>
+    <article>
+      <div class="meta">Jun 29, 2015</div>
+      <div>
+        <h3><a href="#">MsLisp</a></h3>
+        <p>Building a small Lisp because sometimes the best way to understand a language is to make one.</p>
+      </div>
+    </article>
+  </section>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".stream article").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

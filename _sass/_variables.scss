@@ -4,24 +4,19 @@
 
 // $primary1: hsl(340, 63%, 52%);
 // $primary-light: hsl(340, 100%, 83%);
-$primary1: hsl(24, 72.8%, 55.3%);
-$primary-light: hsl(29, 73.6%, 68.8%);
+$primary1: #5a5e3f;
+$primary-light: #707451;
+$ink: #1c1c18;
+$paper: #f4f2ed;
+$line: #ddd9d0;
 
-$grey: #999;
-$grey-light: #EEE;
-$grey-dark: #666;
-$grey-off: #F4F2F0;
+$grey: #5f6156;
+$grey-light: #ddd9d0;
+$grey-dark: #1c1c18;
+$grey-off: #f4f2ed;
 
-
-
-
-// $serif-fonts: "Noto Serif","Georgia",serif;
-// $sans-fonts: "Open Sans","Helvetica Neue",sans-serif;
-$serif-fonts: 'Merriweather',
-'Georgia',
-serif;
-$sans-fonts: 'Montserrat',
-sans-serif;
+$serif-fonts: "Fraunces", Georgia, serif;
+$sans-fonts: "Outfit", sans-serif;
 $code-font: 'Consolas',
 "Liberation Mono",
 'Menlo',

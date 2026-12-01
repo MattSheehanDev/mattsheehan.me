@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Proposals — Matt Sheehan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a2332;
+      --muted: #5c6b7a;
+      --paper: #f7f8fa;
+      --line: #d8dee6;
+      --accent: #2f5d8c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, #e4ebf3 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, #e8eef2 0%, transparent 50%),
+        var(--paper);
+      padding: 3rem 1.5rem 4rem;
+    }
+    main {
+      max-width: 52rem;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    .lede {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 36rem;
+      margin: 0 0 2rem;
+    }
+    .round {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.1rem;
+      margin: 2rem 0 0.85rem;
+      letter-spacing: -0.01em;
+    }
+    .round span {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 0.5rem;
+    }
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+    a.option {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      padding: 1.25rem 1.35rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    a.option:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(26, 35, 50, 0.08);
+    }
+    .swatch {
+      width: 3.5rem;
+      height: 3.5rem;
+      flex-shrink: 0;
+    }
+    .swatch-signal {
+      background: linear-gradient(135deg, #eef2f6 0%, #d9e3ec 50%, #2f5d8c 50%, #1a2332 100%);
+    }
+    .swatch-workbench {
+      background: linear-gradient(135deg, #ebe6df 0%, #cfc6ba 45%, #e07a3a 45%, #2a2a28 100%);
+    }
+    .swatch-atlas {
+      background: linear-gradient(135deg, #f4f2ec 0%, #e6e2d8 40%, #1f1c19 40%, #8b7355 100%);
+    }
+    .swatch-tin {
+      background: linear-gradient(135deg, #12523d 0%, #0a3d2e 45%, #c4a35a 45%, #e8d9a8 100%);
+    }
+    .swatch-field {
+      background: linear-gradient(135deg, #e9e6e1 0%, #d8d3cb 45%, #1c1a17 45%, #b33a2b 100%);
+    }
+    .swatch-pixel {
+      background: linear-gradient(135deg, #dceee6 0%, #1f9b72 45%, #14201c 45%, #e8a05c 100%);
+    }
+    .swatch-porch {
+      background: linear-gradient(135deg, #f3ebe0 0%, #faf6f0 40%, #3d6b54 40%, #c47a45 100%);
+    }
+    .swatch-erie {
+      background: linear-gradient(135deg, #e7eef4 0%, #7fa3bc 50%, #1a2430 50%, #2a6f8f 100%);
+    }
+    .swatch-billboard {
+      background: linear-gradient(135deg, #0d2a22 0%, #1f9b72 45%, #101c18 45%, #f0a45a 100%);
+    }
+    .swatch-quest {
+      background: linear-gradient(135deg, #dff3ea 0%, #fff 40%, #14201c 40%, #e59a4a 100%);
+    }
+    .swatch-sun {
+      background: linear-gradient(135deg, #fff6dc 0%, #ffe7a8 40%, #1a1814 40%, #e86b4a 100%);
+    }
+    .swatch-ink {
+      background: linear-gradient(135deg, #070706 0%, #070706 42%, #c5ce96 42%, #f3ecdf 100%);
+    }
+    .swatch-panel {
+      background: linear-gradient(135deg, #efe6d4 0%, #fffdf6 42%, #161616 42%, #161616 100%);
+    }
+    .swatch-sticker {
+      background: linear-gradient(135deg, #f4f2ed 0%, #ffffff 40%, #707451 40%, #1c1c18 100%);
+    }
+    .copy h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.35rem;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .copy p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .go {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    footer {
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">mattsheehan.me · UI proposals</p>
+    <h1>Pick a direction</h1>
+    <p class="lede">Round 4 is built for the caricature. The black behind the drawing either becomes the page, a comic panel, or a die-cut sticker. Earlier rounds kept.</p>
+
+    <h2 class="round">Round 4 <span>caricature</span></h2>
+    <div class="grid">
+      <a class="option" href="ink.html">
+        <div class="swatch swatch-ink" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>12 · Ink</h2>
+          <p>The drawing’s black is the page. He floats in the dark; olive from the shirt is the accent.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="option" href="panel.html">
+        <div class="swatch swatch-panel" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>13 · Panel</h2>
+          <p>The square is already a comic panel. Balloon in the empty ink, writing as the next frames.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="option" href="sticker.html">
+        <div class="swatch swatch-sticker" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>14 · Sticker</h2>
+          <p>Die-cut on warm paper. White edge, a little tilt, hard shadow — a portrait you could peel off.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+    </div>
+
+    <h2 class="round">Round 3 <span>pixel / porch family</span></h2>
+    <div class="grid">
+      <a class="option" href="porch.html">
+        <div class="swatch swatch-porch" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>11 · Porch</h2>
+          <p>More porch than pixel — warm daylight, Fraunces type, real photo, quieter chrome.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="option" href="pixel-porch.html">
+        <div class="swatch swatch-pixel" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>6 · Pixel Porch</h2>
+          <p>Original vibe — mint + blocky UI with a pixelated version of your new portrait.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="option" href="pixel-billboard.html">
+        <div class="swatch swatch-billboard" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>8 · Pixel Billboard</h2>
+          <p>Same attitude, bigger scale — full-bleed pixel face as the hero plane.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="option" href="quest-log.html">
+        <div class="swatch swatch-quest" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>9 · Quest Log</h2>
+          <p>Career RPG sheet — active job campaign, side quests, skill tree, hire CTA.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="option" href="sun-porch.html">
+        <div class="swatch swatch-sun" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>10 · Sun Porch</h2>
+          <p>Porch layout, sunnier palette — lemonade light, coral CTA, sticker energy.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+    </div>
+
+    <h2 class="round">Round 2 <span>kept</span></h2>
+    <div class="grid">
+      <a class="option" href="signature-field.html">
+        <div class="swatch swatch-field" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>5 · Signature Field</h2>
+          <p>Your handwritten mark as the landscape. Stone paper, vermilion accent, journal below the ink.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="option" href="erie-light.html">
+        <div class="swatch swatch-erie" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>7 · Erie Light</h2>
+          <p>Ohio lakeshore atmosphere. Soft mist, horizon line, quiet place-rooted home.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+    </div>
+
+    <h2 class="round">Round 1 <span>kept</span></h2>
+    <div class="grid">
+      <a class="option" href="signal-desk.html">
+        <div class="swatch swatch-signal" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>1 · Signal Desk</h2>
+          <p>Writing-first. Name as hero, quiet chronological stream, cool paper and ink blue.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="option" href="workbench.html">
+        <div class="swatch swatch-workbench" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>2 · Workbench</h2>
+          <p>Maker’s studio. You on the left, projects and writing on the bench. Concrete + orange.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="option" href="archive-atlas.html">
+        <div class="swatch swatch-atlas" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>3 · Archive Atlas</h2>
+          <p>Time as the interface. Year spine, scrollable memory of everything you’ve written.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="option" href="green-tin.html">
+        <div class="swatch swatch-tin" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>4 · Green Tin</h2>
+          <p>Heritage press. Forest green tin, embossed brass name, gold filigree.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+    </div>
+
+    <footer>Static HTML mocks · not wired into Jekyll yet</footer>
+  </main>
+</body>
+</html>

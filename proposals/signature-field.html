@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signature Field — Matt Sheehan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1c1a17;
+      --muted: #6a645c;
+      --paper: #e9e6e1;
+      --field: #d8d3cb;
+      --accent: #b33a2b;
+      --line: #c5bfb5;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Newsreader, Georgia, serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 50% at 70% -10%, #f2efe9 0%, transparent 55%),
+        var(--paper);
+      min-height: 100vh;
+    }
+    .proposal-bar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding: 0.6rem 1.2rem;
+      background: rgba(233,230,225,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      font-family: Syne, sans-serif; font-size: 0.75rem; font-weight: 600;
+    }
+    .proposal-bar a { color: var(--accent); text-decoration: none; }
+    .nav-mocks { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 2.5rem);
+      display: grid;
+      align-items: end;
+      padding: 2rem 1.5rem 3rem;
+      overflow: hidden;
+    }
+    .sig-field {
+      position: absolute;
+      inset: 8% -5% 22% -8%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      animation: inkIn 1.2s ease 0.1s forwards;
+    }
+    .sig-field svg, .sig-field img {
+      width: min(110vw, 64rem);
+      height: auto;
+      max-height: 55vh;
+      object-fit: contain;
+    }
+    .sig-field svg { fill: var(--ink); stroke: var(--ink); opacity: 0.92; }
+    .sig-field svg path { fill: var(--ink) !important; stroke: var(--ink) !important; }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 28rem;
+      opacity: 0;
+      animation: rise 0.9s ease 0.35s forwards;
+    }
+    .hero-copy .who {
+      font-family: Syne, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .hero-copy h1 {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+    }
+    .hero-copy p {
+      font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+      line-height: 1.4;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .cta {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: Syne, sans-serif; font-weight: 700; font-size: 0.9rem;
+      color: var(--ink); text-decoration: none;
+      border-bottom: 2px solid var(--accent); padding-bottom: 0.15rem;
+    }
+    .cta:hover { color: var(--accent); }
+
+    .stream {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 5rem;
+      background: linear-gradient(180deg, transparent, var(--field) 8%);
+    }
+    .stream-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 1px solid var(--line); padding-bottom: 0.7rem; margin-bottom: 0.25rem;
+    }
+    .stream-head h2 {
+      font-family: Syne, sans-serif; font-size: 0.95rem; font-weight: 700;
+    }
+    .stream-head a {
+      font-family: Syne, sans-serif; font-size: 0.8rem; color: var(--accent); text-decoration: none; font-weight: 600;
+    }
+    article {
+      padding: 1.25rem 0; border-bottom: 1px solid var(--line);
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    article.visible { opacity: 1; transform: none; }
+    article time {
+      font-family: Syne, sans-serif; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.06em; color: var(--muted); display: block; margin-bottom: 0.3rem;
+    }
+    article h3 { font-size: 1.35rem; font-weight: 600; margin-bottom: 0.3rem; }
+    article h3 a { color: inherit; text-decoration: none; }
+    article h3 a:hover { color: var(--accent); }
+    article p { color: var(--muted); line-height: 1.5; font-size: 1.02rem; }
+
+    @keyframes inkIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal-bar">
+    <strong>Proposal 5 · Signature Field</strong>
+    <nav class="nav-mocks">
+      <a href="index.html">All</a>
+      <a href="signature-field.html">Field</a>
+      <a href="pixel-porch.html">Pixel</a>
+      <a href="erie-light.html">Erie</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="sig-field" id="sig" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="who">Matt Sheehan · Ohio</p>
+      <h1>Matt Sheehan</h1>
+      <p>The mark is the homepage. Writing lives underneath.</p>
+      <a class="cta" href="#writing">Enter the journal →</a>
+    </div>
+  </section>
+
+  <section class="stream" id="writing">
+    <div class="stream-head">
+      <h2>Writing</h2>
+      <a href="#">Archives</a>
+    </div>
+    <article>
+      <time datetime="2016-04-06">April 6, 2016</time>
+      <h3><a href="#">Everything I Know About Choosing Colors</a></h3>
+      <p>A practical walk through how I pick palettes that hold up past the first mock.</p>
+    </article>
+    <article>
+      <time datetime="2016-01-09">January 9, 2016</time>
+      <h3><a href="#">Books</a></h3>
+      <p>What I read last year, and what it changed about how I work.</p>
+    </article>
+    <article>
+      <time datetime="2015-12-23">December 23, 2015</time>
+      <h3><a href="#">Design, Part 1</a></h3>
+      <p>Starting principles for making things that feel considered instead of decorated.</p>
+    </article>
+    <article>
+      <time datetime="2015-06-29">June 29, 2015</time>
+      <h3><a href="#">MsLisp</a></h3>
+      <p>Building a small Lisp because sometimes the best way to understand a language is to make one.</p>
+    </article>
+  </section>
+
+  <script>
+    fetch("../assets/images/signature.svg")
+      .then((r) => r.text())
+      .then((svg) => { document.getElementById("sig").innerHTML = svg; });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll("article").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

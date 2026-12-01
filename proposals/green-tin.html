@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Green Tin — Matt Sheehan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --tin: #0a3d2e;
+      --tin-deep: #05241c;
+      --tin-lit: #156348;
+      --brass: #c9a84c;
+      --brass-dark: #6e5220;
+      --brass-mid: #a88435;
+      --brass-bright: #f0e2b0;
+      --face: #f3ebcf;
+      --muted: #9db8ab;
+      --line: rgba(201, 168, 76, 0.38);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      color: var(--face);
+      background-color: var(--tin-deep);
+      background-image:
+        radial-gradient(ellipse 100% 80% at 18% 8%, rgba(28, 110, 80, 0.55) 0%, transparent 50%),
+        radial-gradient(ellipse 70% 55% at 88% 92%, rgba(3, 28, 22, 0.9) 0%, transparent 55%),
+        linear-gradient(158deg, var(--tin-lit) 0%, var(--tin) 42%, var(--tin-deep) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* brushed tin grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.09;
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.55) 2px,
+        rgba(0, 0, 0, 0.55) 3px
+      );
+      z-index: 0;
+    }
+    /* moving sheen across the tin */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 35%,
+        rgba(255, 240, 190, 0.07) 47%,
+        rgba(255, 255, 255, 0.05) 50%,
+        rgba(255, 240, 190, 0.07) 53%,
+        transparent 65%
+      );
+      animation: sheen 9s ease-in-out infinite;
+    }
+
+    .proposal-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1.25rem;
+      background: rgba(5, 36, 28, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--brass-bright);
+    }
+    .proposal-bar a {
+      color: var(--brass);
+      text-decoration: none;
+    }
+    .proposal-bar a:hover { color: var(--face); }
+    .nav-mocks { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: calc(100vh - 2.6rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1rem 3.5rem;
+      text-align: center;
+    }
+
+    .ornament-frame {
+      position: relative;
+      width: min(42rem, 96vw);
+      padding: 1.5rem 0.5rem 1rem;
+      opacity: 0;
+      animation: rise 1s ease 0.05s forwards;
+    }
+
+    .corner {
+      position: absolute;
+      width: 4.5rem;
+      height: 4.5rem;
+      pointer-events: none;
+    }
+    .corner path {
+      fill: none;
+      stroke: var(--brass);
+      stroke-width: 1.4;
+      stroke-linecap: round;
+    }
+    .corner--tl { top: 0; left: 0; }
+    .corner--tr { top: 0; right: 0; transform: scaleX(-1); }
+    .corner--bl { bottom: 0; left: 0; transform: scaleY(-1); }
+    .corner--br { bottom: 0; right: 0; transform: scale(-1); }
+
+    .filigree-top {
+      width: min(22rem, 75vw);
+      height: auto;
+      margin: 0 auto 0.5rem;
+      display: block;
+      opacity: 0;
+      animation: rise 1s ease 0.12s forwards;
+    }
+    .filigree-top path,
+    .filigree-side path {
+      fill: none;
+      stroke: var(--brass);
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .filigree-top .fill-swirl {
+      fill: var(--brass);
+      stroke: none;
+      opacity: 0.85;
+    }
+
+    .seal {
+      position: relative;
+      width: min(40rem, 100%);
+      margin: 0 auto;
+      opacity: 0;
+      animation: rise 1.05s ease 0.2s forwards;
+    }
+    .seal svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    .seal .word {
+      font-family: "Abril Fatface", "Libre Baskerville", Georgia, serif;
+      letter-spacing: 0.06em;
+    }
+    .seal .arch-side {
+      fill: var(--brass-dark);
+    }
+    .seal .arch-mid {
+      fill: var(--brass-mid);
+    }
+    .seal .arch-face {
+      fill: url(#pinstripe);
+      filter: url(#emboss);
+    }
+
+    .filigree-side {
+      position: absolute;
+      top: 42%;
+      width: 4.25rem;
+      height: 5rem;
+      opacity: 0;
+      animation: rise 1s ease 0.35s forwards;
+    }
+    .filigree-side--left { left: -0.25rem; }
+    .filigree-side--right { right: -0.25rem; transform: scaleX(-1); }
+    @media (max-width: 640px) {
+      .filigree-side { display: none; }
+      .corner { width: 2.75rem; height: 2.75rem; }
+    }
+
+    .submark {
+      margin-top: 0.35rem;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.48em;
+      text-transform: uppercase;
+      color: var(--brass);
+      opacity: 0;
+      animation: rise 1s ease 0.4s forwards;
+    }
+    .lede {
+      margin-top: 1.15rem;
+      max-width: 26rem;
+      font-size: 1.3rem;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--muted);
+      opacity: 0;
+      animation: rise 1s ease 0.5s forwards;
+    }
+    .cta {
+      margin-top: 1.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--tin-deep);
+      background: linear-gradient(180deg, var(--brass-bright) 0%, var(--brass) 48%, var(--brass-dark) 100%);
+      padding: 0.9rem 1.55rem;
+      border: 1px solid var(--brass-bright);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+        0 2px 0 var(--brass-dark),
+        0 10px 28px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      animation: rise 1s ease 0.6s forwards;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+    .cta .diamond {
+      width: 0.45rem;
+      height: 0.45rem;
+      background: var(--tin-deep);
+      transform: rotate(45deg);
+      opacity: 0.7;
+    }
+
+    .rule {
+      width: min(24rem, 72vw);
+      margin: 2.25rem auto 0;
+      opacity: 0;
+      animation: rise 1s ease 0.65s forwards;
+    }
+
+    .journal {
+      position: relative;
+      z-index: 1;
+      max-width: 38rem;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 5rem;
+    }
+    .journal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .journal-head h2 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .journal-head a {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .journal-head a:hover { color: var(--brass-bright); }
+
+    article {
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--line);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    article.visible { opacity: 1; transform: none; }
+    article time {
+      display: block;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 0.4rem;
+    }
+    article h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
+    }
+    article h3 a {
+      color: var(--face);
+      text-decoration: none;
+    }
+    article h3 a:hover { color: var(--brass-bright); }
+    article p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes sheen {
+      0%, 100% { transform: translateX(-18%) rotate(2deg); }
+      50% { transform: translateX(18%) rotate(2deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal-bar">
+    <strong>Proposal 4 · Green Tin</strong>
+    <nav class="nav-mocks">
+      <a href="index.html">All</a>
+      <a href="signal-desk.html">Signal</a>
+      <a href="workbench.html">Workbench</a>
+      <a href="archive-atlas.html">Atlas</a>
+      <a href="green-tin.html">Tin</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="ornament-frame">
+      <!-- corner flourishes -->
+      <svg class="corner corner--tl" viewBox="0 0 72 72" aria-hidden="true">
+        <path d="M8 64 V28 C8 12, 18 6, 34 6 H64"/>
+        <path d="M18 64 V36 C18 22, 26 16, 40 16 H64"/>
+        <path d="M28 20 C34 10, 46 8, 54 14 C48 18, 42 22, 36 28 C32 24, 30 22, 28 20 Z"/>
+      </svg>
+      <svg class="corner corner--tr" viewBox="0 0 72 72" aria-hidden="true">
+        <path d="M8 64 V28 C8 12, 18 6, 34 6 H64"/>
+        <path d="M18 64 V36 C18 22, 26 16, 40 16 H64"/>
+        <path d="M28 20 C34 10, 46 8, 54 14 C48 18, 42 22, 36 28 C32 24, 30 22, 28 20 Z"/>
+      </svg>
+      <svg class="corner corner--bl" viewBox="0 0 72 72" aria-hidden="true">
+        <path d="M8 64 V28 C8 12, 18 6, 34 6 H64"/>
+        <path d="M18 64 V36 C18 22, 26 16, 40 16 H64"/>
+        <path d="M28 20 C34 10, 46 8, 54 14 C48 18, 42 22, 36 28 C32 24, 30 22, 28 20 Z"/>
+      </svg>
+      <svg class="corner corner--br" viewBox="0 0 72 72" aria-hidden="true">
+        <path d="M8 64 V28 C8 12, 18 6, 34 6 H64"/>
+        <path d="M18 64 V36 C18 22, 26 16, 40 16 H64"/>
+        <path d="M28 20 C34 10, 46 8, 54 14 C48 18, 42 22, 36 28 C32 24, 30 22, 28 20 Z"/>
+      </svg>
+
+      <svg class="filigree-top" viewBox="0 0 360 48" aria-hidden="true">
+        <path d="M20 30 C60 30, 80 12, 120 14 S170 34, 180 28 S210 10, 240 16 S300 34, 340 28"/>
+        <path d="M40 34 C90 22, 130 36, 170 26"/>
+        <path d="M190 32 C230 18, 280 34, 320 22"/>
+        <path class="fill-swirl" d="M178 22 C182 12, 192 12, 196 20 C190 22, 184 24, 178 22 Z"/>
+        <path class="fill-swirl" d="M168 28 C174 34, 186 34, 192 28 C184 30, 176 30, 168 28 Z"/>
+      </svg>
+
+      <div class="seal" aria-label="Matt Sheehan">
+        <svg viewBox="0 0 720 280" role="img">
+          <defs>
+            <pattern id="pinstripe" patternUnits="userSpaceOnUse" width="3.5" height="3.5">
+              <rect width="3.5" height="3.5" fill="#f4ecd0"/>
+              <rect width="3.5" height="1.05" fill="#0d4434" opacity="0.5"/>
+            </pattern>
+            <filter id="emboss" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="1.2" stdDeviation="0.35" flood-color="#fff8dc" flood-opacity="0.45"/>
+              <feDropShadow dx="0" dy="-1.4" stdDeviation="0.55" flood-color="#02150f" flood-opacity="0.65"/>
+            </filter>
+            <!-- stacked arches like MARKS / & SPENCER — top stays above bottom -->
+            <path id="arcTopSide" d="M210 92 Q360 38 510 92" fill="none"/>
+            <path id="arcTopMid"  d="M208 97 Q360 44 512 97" fill="none"/>
+            <path id="arcTopFace" d="M206 88 Q360 32 514 88" fill="none"/>
+            <path id="arcBotSide" d="M48 220 Q360 128 672 220" fill="none"/>
+            <path id="arcBotMid"  d="M46 226 Q360 136 674 226" fill="none"/>
+            <path id="arcBotFace" d="M44 214 Q360 120 676 214" fill="none"/>
+          </defs>
+
+          <!-- MATT (upper, smaller arch) -->
+          <text class="word arch-side" font-size="48">
+            <textPath href="#arcTopSide" startOffset="50%" text-anchor="middle">MATT</textPath>
+          </text>
+          <text class="word arch-mid" font-size="48">
+            <textPath href="#arcTopMid" startOffset="50%" text-anchor="middle">MATT</textPath>
+          </text>
+          <text class="word arch-face" font-size="48">
+            <textPath href="#arcTopFace" startOffset="50%" text-anchor="middle">MATT</textPath>
+          </text>
+
+          <!-- SHEEHAN (lower, larger arch) -->
+          <text class="word arch-side" font-size="76">
+            <textPath href="#arcBotSide" startOffset="50%" text-anchor="middle">SHEEHAN</textPath>
+          </text>
+          <text class="word arch-mid" font-size="76">
+            <textPath href="#arcBotMid" startOffset="50%" text-anchor="middle">SHEEHAN</textPath>
+          </text>
+          <text class="word arch-face" font-size="76">
+            <textPath href="#arcBotFace" startOffset="50%" text-anchor="middle">SHEEHAN</textPath>
+          </text>
+
+          <!-- brass underline + flourish -->
+          <line x1="200" y1="248" x2="480" y2="248" stroke="#c9a84c" stroke-width="1.35" opacity="0.85"/>
+          <path d="M480 248 C520 238, 560 258, 600 230 C580 246, 550 252, 520 248"
+                fill="none" stroke="#c9a84c" stroke-width="1.25" opacity="0.85"/>
+          <path d="M596 228 C604 218, 616 220, 618 230 C610 232, 602 232, 596 228 Z"
+                fill="#c9a84c" opacity="0.9"/>
+        </svg>
+
+        <svg class="filigree-side filigree-side--left" viewBox="0 0 70 90" aria-hidden="true">
+          <path d="M55 10 C40 20, 28 35, 30 50 C32 68, 48 78, 58 82"/>
+          <path d="M48 18 C36 30, 34 48, 42 60"/>
+          <path d="M52 8 C58 2, 66 8, 62 16 C56 14, 52 12, 52 8 Z"/>
+          <path d="M28 48 C18 42, 12 52, 20 58 C24 52, 28 52, 28 48 Z"/>
+        </svg>
+        <svg class="filigree-side filigree-side--right" viewBox="0 0 70 90" aria-hidden="true">
+          <path d="M55 10 C40 20, 28 35, 30 50 C32 68, 48 78, 58 82"/>
+          <path d="M48 18 C36 30, 34 48, 42 60"/>
+          <path d="M52 8 C58 2, 66 8, 62 16 C56 14, 52 12, 52 8 Z"/>
+          <path d="M28 48 C18 42, 12 52, 20 58 C24 52, 28 52, 28 48 Z"/>
+        </svg>
+      </div>
+
+      <p class="submark">Software · Ohio</p>
+    </div>
+
+    <p class="lede">Notes stamped into the record — building, books, and whatever else holds.</p>
+    <a class="cta" href="#writing">
+      <span class="diamond" aria-hidden="true"></span>
+      Read the journal
+      <span class="diamond" aria-hidden="true"></span>
+    </a>
+
+    <svg class="rule" viewBox="0 0 400 16" aria-hidden="true">
+      <path d="M10 8 H160" stroke="#c9a84c" stroke-width="1" opacity="0.7"/>
+      <path d="M240 8 H390" stroke="#c9a84c" stroke-width="1" opacity="0.7"/>
+      <path d="M200 8 l-8 -6 l8 6 l8 -6 z" fill="#c9a84c" opacity="0.85"/>
+      <circle cx="200" cy="8" r="2.2" fill="#f0e2b0"/>
+    </svg>
+  </section>
+
+  <section class="journal" id="writing">
+    <div class="journal-head">
+      <h2>Writing</h2>
+      <a href="#">Archives</a>
+    </div>
+
+    <article>
+      <time datetime="2016-04-06">April 6, 2016</time>
+      <h3><a href="#">Everything I Know About Choosing Colors</a></h3>
+      <p>A practical walk through how I pick palettes that hold up past the first mock.</p>
+    </article>
+    <article>
+      <time datetime="2016-01-09">January 9, 2016</time>
+      <h3><a href="#">Books</a></h3>
+      <p>What I read last year, and what it changed about how I work.</p>
+    </article>
+    <article>
+      <time datetime="2015-12-23">December 23, 2015</time>
+      <h3><a href="#">Design, Part 1</a></h3>
+      <p>Starting principles for making things that feel considered instead of decorated.</p>
+    </article>
+    <article>
+      <time datetime="2015-09-17">September 17, 2015</time>
+      <h3><a href="#">Better Writing</a></h3>
+      <p>Cutting fluff, finding the sentence that actually carries the idea.</p>
+    </article>
+    <article>
+      <time datetime="2015-06-29">June 29, 2015</time>
+      <h3><a href="#">MsLisp</a></h3>
+      <p>Building a small Lisp because sometimes the best way to understand a language is to make one.</p>
+    </article>
+  </section>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".journal article").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

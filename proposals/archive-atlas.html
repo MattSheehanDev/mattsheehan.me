@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archive Atlas — Matt Sheehan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1c1916;
+      --muted: #6e675f;
+      --paper: #f7f5f1;
+      --line: #ddd6cb;
+      --accent: #8b5e34;
+      --year: #9a9186;
+      --active: #1c1916;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #ebe6dc 0%, transparent 28%),
+        var(--paper);
+      min-height: 100vh;
+    }
+    .proposal-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1.25rem;
+      background: rgba(247, 245, 241, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.8rem;
+    }
+    .proposal-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .proposal-bar a:hover { text-decoration: underline; }
+    .nav-mocks { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+
+    .hero {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 3rem;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: rise 0.8s ease forwards;
+    }
+    .hero h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(3.2rem, 10vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: rise 0.8s ease 0.08s forwards;
+    }
+    .hero .lede {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 26rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: rise 0.8s ease 0.18s forwards;
+    }
+    .hero .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.15rem;
+      width: fit-content;
+      opacity: 0;
+      animation: rise 0.8s ease 0.28s forwards;
+    }
+    .hero .cta:hover { color: var(--accent); }
+
+    .atlas {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+      gap: 0 1.5rem;
+      position: relative;
+    }
+    @media (max-width: 600px) {
+      .atlas { grid-template-columns: 3.25rem 1fr; gap: 0 1rem; }
+    }
+
+    .spine {
+      position: relative;
+    }
+    .spine::before {
+      content: "";
+      position: absolute;
+      left: 1.1rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--line);
+    }
+    @media (max-width: 600px) {
+      .spine::before { left: 0.55rem; }
+    }
+    .spine-nav {
+      position: sticky;
+      top: 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding-top: 0.25rem;
+    }
+    .spine-nav a {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--year);
+      text-decoration: none;
+      padding: 0.2rem 0 0.2rem 1.85rem;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    @media (max-width: 600px) {
+      .spine-nav a {
+        font-size: 0.95rem;
+        padding-left: 1.25rem;
+      }
+    }
+    .spine-nav a::before {
+      content: "";
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2px solid var(--line);
+      transform: translateY(-50%);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    @media (max-width: 600px) {
+      .spine-nav a::before { left: 0.3rem; width: 7px; height: 7px; }
+    }
+    .spine-nav a.active,
+    .spine-nav a:hover {
+      color: var(--active);
+    }
+    .spine-nav a.active::before {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .years { min-width: 0; }
+    .year-block {
+      padding-bottom: 2.5rem;
+      scroll-margin-top: 4.5rem;
+    }
+    .year-block h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+    .post {
+      padding: 1rem 0;
+      border-top: 1px solid var(--line);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .post.visible { opacity: 1; transform: none; }
+    .post time {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .post h3 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
+    }
+    .post h3 a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .post h3 a:hover { color: var(--accent); }
+    .post p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 34rem;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal-bar">
+    <strong>Proposal 3 · Archive Atlas</strong>
+    <nav class="nav-mocks">
+      <a href="index.html">All</a>
+      <a href="signal-desk.html">Signal</a>
+      <a href="workbench.html">Workbench</a>
+      <a href="archive-atlas.html">Atlas</a>
+      <a href="green-tin.html">Tin</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">mattsheehan.me</p>
+    <h1>Matt Sheehan</h1>
+    <p class="lede">A map of what I’ve written — software, design, books, and Ohio evenings — from 2013 on.</p>
+    <a class="cta" href="#atlas">Browse by year ↓</a>
+  </header>
+
+  <div class="atlas" id="atlas">
+    <div class="spine">
+      <nav class="spine-nav" aria-label="Years">
+        <a href="#y2016" data-year="2016">2016</a>
+        <a href="#y2015" data-year="2015">2015</a>
+        <a href="#y2014" data-year="2014">2014</a>
+        <a href="#y2013" data-year="2013">2013</a>
+      </nav>
+    </div>
+
+    <div class="years">
+      <section class="year-block" id="y2016" data-year="2016">
+        <h2>2016</h2>
+        <article class="post">
+          <time datetime="2016-04-06">April 6</time>
+          <h3><a href="#">Everything I Know About Choosing Colors</a></h3>
+          <p>How I pick palettes that survive beyond the first draft.</p>
+        </article>
+        <article class="post">
+          <time datetime="2016-01-09">January 9</time>
+          <h3><a href="#">Books</a></h3>
+          <p>A year of reading, condensed.</p>
+        </article>
+      </section>
+
+      <section class="year-block" id="y2015" data-year="2015">
+        <h2>2015</h2>
+        <article class="post">
+          <time datetime="2015-12-23">December 23</time>
+          <h3><a href="#">Design, Part 1</a></h3>
+          <p>Starting principles for work that feels considered.</p>
+        </article>
+        <article class="post">
+          <time datetime="2015-09-17">September 17</time>
+          <h3><a href="#">Better Writing</a></h3>
+          <p>Finding the sentence that carries the idea.</p>
+        </article>
+        <article class="post">
+          <time datetime="2015-06-29">June 29</time>
+          <h3><a href="#">MsLisp</a></h3>
+          <p>A small Lisp, built to understand the larger one.</p>
+        </article>
+        <article class="post">
+          <time datetime="2015-06-30">June 30</time>
+          <h3><a href="#">Emacs</a></h3>
+          <p>Notes from living in the editor.</p>
+        </article>
+      </section>
+
+      <section class="year-block" id="y2014" data-year="2014">
+        <h2>2014</h2>
+        <article class="post">
+          <time datetime="2014-05-10">May 10</time>
+          <h3><a href="#">Cryptocurrency</a></h3>
+          <p>Early thoughts on money as software.</p>
+        </article>
+        <article class="post">
+          <time datetime="2014-03-22">March 22</time>
+          <h3><a href="#">Drunken Ironman</a></h3>
+          <p>A race report, mostly honest.</p>
+        </article>
+      </section>
+
+      <section class="year-block" id="y2013" data-year="2013">
+        <h2>2013</h2>
+        <article class="post">
+          <time datetime="2013-05-25">May 25</time>
+          <h3><a href="#">What I've Learned So Far</a></h3>
+          <p>Early career notes, still partly true.</p>
+        </article>
+        <article class="post">
+          <time datetime="2013-05-16">May 16</time>
+          <h3><a href="#">Graduation</a></h3>
+          <p>Walking out of school and into the work.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const posts = document.querySelectorAll(".post");
+    const postIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.15 });
+    posts.forEach((el) => postIo.observe(el));
+
+    const yearLinks = [...document.querySelectorAll(".spine-nav a")];
+    const yearBlocks = [...document.querySelectorAll(".year-block")];
+    const yearIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const y = e.target.dataset.year;
+        yearLinks.forEach((a) => a.classList.toggle("active", a.dataset.year === y));
+      });
+    }, { rootMargin: "-40% 0px -50% 0px", threshold: 0 });
+    yearBlocks.forEach((el) => yearIo.observe(el));
+  </script>
+</body>
+</html>

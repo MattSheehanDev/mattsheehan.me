@@ -5,13 +5,37 @@ title: Matt Sheehan
 
 <div class="journal">
 
+    {% if paginator.page == 1 %}
+    <section class="home-hero">
+        <div class="home-intro">
+            <p class="eyebrow">Product Engineering</p>
+            <h1>Matt Sheehan</h1>
+            <p class="lede">Writing and <a href="/projects">side projects</a>.<br>The occasional note from North Canton.</p>
+            <div class="home-cta">
+                <a class="cta" href="#writing">Read writing</a>
+                <a class="cta-ghost" href="https://github.com/MattSheehanDev">GitHub</a>
+                <a class="cta-ghost" href="https://www.linkedin.com/in/matt-sheehan-4b209259/">LinkedIn</a>
+            </div>
+        </div>
+        <div class="sticker-wrap">
+            <div class="sticker">
+                <img src="/assets/images/caricature.png" alt="Caricature of Matt Sheehan">
+            </div>
+            <span class="hello-badge">Planet DDS</span>
+        </div>
+    </section>
+    {% endif %}
+
+    <div class="writing-head" id="writing">
+        <h2>Recent writing</h2>
+        <a href="/archives">Archives</a>
+    </div>
+
     <ul class="journal__post-list">
         {% if paginator.page == 1 %}
-        <ul>
             {% for pinned in site.pinned %}
             {% include snippets/pinned_snippet.html %}
             {% endfor %}
-        </ul>
         {% endif %}
 
         {% for post in paginator.posts %}

@@ -1,6 +1,7 @@
 ---
 title:	"Roy Orbison singing for the lonely"
 date:	2015-09-23
+published: false
 ---
 
 I've been following Bruce Springsteen since I can remember and seen him on tour a couple times, which is amazing considering today he's 66 years old. The most surprising part is I'm always discovering songs or different live versions of songs that I've never heard before.

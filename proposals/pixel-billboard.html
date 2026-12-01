@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Billboard — Matt Sheehan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #101c18;
+      --mint: #1f9b72;
+      --mint-soft: #d5f0e4;
+      --warm: #f0a45a;
+      --paper: #f3faf6;
+      --muted: #4a5f56;
+      --line: #b9d4c6;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Outfit, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      min-height: 100vh;
+    }
+    .proposal-bar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding: 0.6rem 1.2rem;
+      background: rgba(243,250,246,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .proposal-bar a { color: var(--mint); text-decoration: none; }
+    .nav-mocks { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+    .billboard {
+      position: relative;
+      min-height: calc(100vh - 2.5rem);
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background: #0d2a22;
+    }
+    .billboard-art {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(16,28,24,0.15) 0%, rgba(16,28,24,0.55) 55%, rgba(16,28,24,0.92) 100%),
+        url("../assets/images/self-pixel.png") center 20% / cover no-repeat;
+      image-rendering: pixelated;
+      transform: scale(1.02);
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .billboard-scan {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(0,0,0,0.08) 3px,
+        rgba(0,0,0,0.08) 4px
+      );
+      mix-blend-mode: multiply;
+      opacity: 0.35;
+    }
+    .billboard-copy {
+      position: relative;
+      z-index: 2;
+      padding: 2.5rem 1.5rem 3rem;
+      max-width: 48rem;
+      color: #fff;
+      opacity: 0;
+      animation: rise 0.9s ease 0.15s forwards;
+    }
+    .billboard-copy .eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 0.85rem;
+    }
+    .billboard-copy h1 {
+      font-size: clamp(3.2rem, 10vw, 6rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.92;
+      margin-bottom: 1rem;
+      text-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+    }
+    .billboard-copy h1 em {
+      font-style: normal;
+      color: var(--mint-soft);
+    }
+    .billboard-copy p {
+      font-size: 1.15rem;
+      line-height: 1.45;
+      max-width: 26rem;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 1.5rem;
+    }
+    .cta {
+      display: inline-flex;
+      background: var(--warm);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.2rem;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .cta:hover { filter: brightness(1.08); transform: translateY(-2px); }
+
+    .feed {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+    .feed-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-top: 4px solid var(--ink);
+      padding-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .feed-head h2 { font-size: 1.15rem; font-weight: 800; }
+    .feed-head a {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.75rem;
+      color: var(--mint); text-decoration: none; font-weight: 500;
+    }
+    .posts { list-style: none; }
+    .posts li {
+      display: grid; grid-template-columns: 7rem 1fr; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid var(--line);
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .posts li.visible { opacity: 1; transform: none; }
+    @media (max-width: 560px) { .posts li { grid-template-columns: 1fr; gap: 0.2rem; } }
+    .posts time { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: var(--muted); }
+    .posts a {
+      color: inherit; text-decoration: none; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em;
+    }
+    .posts a:hover { color: var(--mint); }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes drift {
+      from { transform: scale(1.02) translateY(0); }
+      to { transform: scale(1.06) translateY(-1.5%); }
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal-bar">
+    <strong>Proposal 8 · Pixel Billboard</strong>
+    <nav class="nav-mocks">
+      <a href="index.html">All</a>
+      <a href="pixel-porch.html">Porch</a>
+      <a href="pixel-billboard.html">Billboard</a>
+      <a href="quest-log.html">Quest</a>
+      <a href="sun-porch.html">Sun</a>
+    </nav>
+  </div>
+
+  <section class="billboard">
+    <div class="billboard-art" aria-hidden="true"></div>
+    <div class="billboard-scan" aria-hidden="true"></div>
+    <div class="billboard-copy">
+      <p class="eyebrow">mattsheehan.me · ohio</p>
+      <h1>Matt <em>Sheehan</em></h1>
+      <p>Software developer. Pixel face, real opinions. Writing lives below the fold.</p>
+      <a class="cta" href="#writing">Read the journal</a>
+    </div>
+  </section>
+
+  <section class="feed" id="writing">
+    <div class="feed-head">
+      <h2>Recent writing</h2>
+      <a href="#">archives →</a>
+    </div>
+    <ul class="posts">
+      <li><time datetime="2016-04-06">2016-04-06</time><a href="#">Everything I Know About Choosing Colors</a></li>
+      <li><time datetime="2016-01-09">2016-01-09</time><a href="#">Books</a></li>
+      <li><time datetime="2015-12-23">2015-12-23</time><a href="#">Design, Part 1</a></li>
+      <li><time datetime="2015-09-17">2015-09-17</time><a href="#">Better Writing</a></li>
+      <li><time datetime="2015-06-29">2015-06-29</time><a href="#">MsLisp</a></li>
+    </ul>
+  </section>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".posts li").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ink — Matt Sheehan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #070706;
+      --cream: #f3ecdf;
+      --muted: #a39a8c;
+      --olive: #c5ce96;
+      --olive-deep: #8b965c;
+      --line: rgba(243, 236, 223, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Outfit, sans-serif;
+      color: var(--cream);
+      background: var(--ink);
+      min-height: 100vh;
+    }
+    .proposal-bar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding: 0.6rem 1.2rem;
+      background: rgba(7, 7, 6, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .proposal-bar a { color: var(--olive); text-decoration: none; }
+    .nav-mocks { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+    .hero {
+      min-height: calc(100vh - 2.6rem);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1rem;
+      align-items: center;
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 1rem;
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; align-items: start; padding-bottom: 0; }
+      .portrait { order: -1; max-width: 22rem; margin: 0 auto; }
+    }
+
+    .intro {
+      padding-bottom: 2rem;
+      opacity: 0;
+      animation: rise 0.9s ease 0.08s forwards;
+    }
+    .eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 1.1rem;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 650;
+      font-size: clamp(3.2rem, 7vw, 5.4rem);
+      letter-spacing: -0.035em;
+      line-height: 0.92;
+      margin-bottom: 1.15rem;
+    }
+    h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--olive);
+    }
+    .lede {
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 26rem;
+      margin-bottom: 1.8rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .cta {
+      display: inline-flex;
+      background: var(--olive);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.8rem 1.15rem;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .cta:hover { background: #d7e0aa; transform: translateY(-1px); }
+    .cta-ghost {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .cta-ghost:hover { color: var(--cream); }
+
+    .portrait {
+      position: relative;
+      opacity: 0;
+      animation: rise 1s ease 0.15s forwards;
+    }
+    .portrait::before {
+      content: "";
+      position: absolute;
+      left: 18%; right: 8%; bottom: 8%;
+      height: 46%;
+      background: radial-gradient(ellipse at center, rgba(197, 206, 150, 0.22), transparent 70%);
+      filter: blur(8px);
+      z-index: 0;
+    }
+    .portrait img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: min(78vh, 640px);
+      margin-left: auto;
+    }
+
+    .feed {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+    .feed-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+    .feed-head h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 500;
+      font-size: 1.35rem;
+    }
+    .feed-head a {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--olive);
+      text-decoration: none;
+    }
+    .posts { list-style: none; }
+    .posts li {
+      display: grid;
+      grid-template-columns: 8rem 1fr;
+      gap: 1rem;
+      padding: 1.05rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .posts li.visible { opacity: 1; transform: none; }
+    @media (max-width: 560px) { .posts li { grid-template-columns: 1fr; gap: 0.2rem; } }
+    .posts time {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .posts a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+    .posts a:hover { color: var(--olive); }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal-bar">
+    <strong>Proposal 12 · Ink</strong>
+    <nav class="nav-mocks">
+      <a href="index.html">All</a>
+      <a href="ink.html">Ink</a>
+      <a href="panel.html">Panel</a>
+      <a href="sticker.html">Sticker</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="intro">
+      <p class="eyebrow">mattsheehan.me · drawn</p>
+      <h1>Matt <em>Sheehan</em></h1>
+      <p class="lede">Software developer in Ohio. The black behind the drawing is the page, so the portrait doesn’t need a frame.</p>
+      <div class="cta-row">
+        <a class="cta" href="#writing">Read writing</a>
+        <a class="cta-ghost" href="https://github.com/sheehamj13">GitHub</a>
+        <a class="cta-ghost" href="https://www.linkedin.com/in/matt-sheehan-4b209259/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="caricature.png?v=3" alt="Ink drawing of Matt Sheehan">
+    </div>
+  </section>
+
+  <section class="feed" id="writing">
+    <div class="feed-head">
+      <h2>Recent writing</h2>
+      <a href="#">archives →</a>
+    </div>
+    <ul class="posts">
+      <li><time datetime="2016-04-06">Apr 6, 2016</time><a href="ink-post.html">Everything I Know About Choosing Colors</a></li>
+      <li><time datetime="2016-01-09">Jan 9, 2016</time><a href="#">Books</a></li>
+      <li><time datetime="2015-12-23">Dec 23, 2015</time><a href="#">Design, Part 1</a></li>
+      <li><time datetime="2015-09-17">Sep 17, 2015</time><a href="#">Better Writing</a></li>
+      <li><time datetime="2015-06-29">Jun 29, 2015</time><a href="#">MsLisp</a></li>
+    </ul>
+  </section>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".posts li").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

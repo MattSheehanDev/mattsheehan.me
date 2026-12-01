@@ -3,15 +3,8 @@
 
 
 body {
-    max-width: 42em;
-    margin: auto;
-
-    @include screenSmallerThan800px {
-        padding: 0 2em;
-    }
-    @include screenSmallerThan570px {
-        padding: 0 1em;
-    }
+    max-width: none;
+    margin: 0;
 }
 
 

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workbench — Matt Sheehan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1f1e1c;
+      --muted: #6b6560;
+      --bench: #e8e2d8;
+      --grid: rgba(31, 30, 28, 0.06);
+      --line: #cfc6ba;
+      --accent: #d4652f;
+      --surface: #f3efe8;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--ink);
+      background-color: var(--bench);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      min-height: 100vh;
+    }
+    .proposal-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1.25rem;
+      background: rgba(232, 226, 216, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.8rem;
+      font-family: "IBM Plex Mono", monospace;
+    }
+    .proposal-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .proposal-bar a:hover { text-decoration: underline; }
+    .nav-mocks { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(14rem, 18rem) 1fr;
+      min-height: calc(100vh - 2.6rem);
+      max-width: 72rem;
+      margin: 0 auto;
+    }
+    @media (max-width: 800px) {
+      .shell { grid-template-columns: 1fr; }
+    }
+
+    .rail {
+      padding: 2.5rem 1.75rem;
+      border-right: 1px solid var(--line);
+      background: rgba(243, 239, 232, 0.55);
+      animation: slideIn 0.7s ease both;
+    }
+    @media (max-width: 800px) {
+      .rail {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        gap: 1.25rem;
+        align-items: center;
+        padding: 1.5rem;
+      }
+      .rail .bio { display: none; }
+      .rail .social { margin-top: 0; }
+    }
+    .portrait {
+      width: 5.5rem;
+      height: 5.5rem;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--ink);
+      display: block;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 800px) {
+      .portrait { margin-bottom: 0; width: 4.25rem; height: 4.25rem; }
+    }
+    .name-block h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+    .name-block .role {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .bio {
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .social {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+      margin-top: 1.75rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+    }
+    .social a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .social a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .bench {
+      padding: 2.5rem 2rem 4rem;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+    .band {
+      margin-bottom: 2.75rem;
+    }
+    .band-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .band-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .project {
+      position: relative;
+      padding: 1.5rem 0 0.25rem;
+    }
+    .project h2 {
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.65rem;
+    }
+    .project h2 a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .project h2 a:hover { color: var(--accent); }
+    .project p {
+      max-width: 34rem;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .project .meta {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+    .project::before {
+      content: "";
+      position: absolute;
+      left: -0.75rem;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.35s ease;
+    }
+    .project:hover::before { transform: scaleY(1); }
+
+    .writing-list { list-style: none; }
+    .writing-list li {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    @media (max-width: 560px) {
+      .writing-list li { grid-template-columns: 1fr; gap: 0.2rem; }
+    }
+    .writing-list time {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .writing-list a {
+      color: inherit;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .writing-list a:hover { color: var(--accent); }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-12px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal-bar">
+    <strong>Proposal 2 · Workbench</strong>
+    <nav class="nav-mocks">
+      <a href="index.html">All</a>
+      <a href="signal-desk.html">Signal</a>
+      <a href="workbench.html">Workbench</a>
+      <a href="archive-atlas.html">Atlas</a>
+      <a href="green-tin.html">Tin</a>
+    </nav>
+  </div>
+
+  <div class="shell">
+    <aside class="rail">
+      <img class="portrait" src="../assets/images/self-pixel-circle.png" alt="Matt Sheehan">
+      <div>
+        <div class="name-block">
+          <h1>Matt Sheehan</h1>
+          <p class="role">Software Developer<br>Planet DDS · Ohio</p>
+        </div>
+        <p class="bio">Building software by day. Writing, Lisp experiments, and reading lists by night.</p>
+        <nav class="social">
+          <a href="https://github.com/MattSheehanDev">GitHub</a>
+          <a href="https://www.linkedin.com/in/matt-sheehan-4b209259/">LinkedIn</a>
+          <a href="https://www.goodreads.com/matt_sheehan">Goodreads</a>
+          <a href="#">Feed</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="bench">
+      <section class="band">
+        <p class="band-label">On the bench</p>
+        <div class="project">
+          <h2><a href="#">Scripsi</a></h2>
+          <p>Pinned writing — the through-line for everything that lands here.</p>
+          <p class="meta">pinned · writing</p>
+        </div>
+      </section>
+
+      <section class="band">
+        <p class="band-label">Recent writing</p>
+        <ul class="writing-list">
+          <li>
+            <time datetime="2016-04-06">2016-04-06</time>
+            <a href="#">Everything I Know About Choosing Colors</a>
+          </li>
+          <li>
+            <time datetime="2016-01-09">2016-01-09</time>
+            <a href="#">Books</a>
+          </li>
+          <li>
+            <time datetime="2015-12-23">2015-12-23</time>
+            <a href="#">Design, Part 1</a>
+          </li>
+          <li>
+            <time datetime="2015-12-21">2015-12-21</time>
+            <a href="#">Verizon</a>
+          </li>
+          <li>
+            <time datetime="2015-09-22">2015-09-22</time>
+            <a href="#">Ruby is OO Lisp</a>
+          </li>
+          <li>
+            <time datetime="2015-06-29">2015-06-29</time>
+            <a href="#">MsLisp</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

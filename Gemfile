@@ -1,5 +1,8 @@
 source "https://rubygems.org"
 
+# webrick was removed from Ruby stdlib in 3.0+; jekyll-admin still needs it
+gem "webrick"
+
 group :jekyll_plugins do
     gem "jekyll", "4.2.0"
     gem "jekyll-paginate", "1.1.0"
