@@ -11,10 +11,11 @@
 ### Directories to ignore ###
 _site/**/*
 
-Gemfile.lock
 *.[a-zA-Z]~
 
 node_modules
+vendor/
+.bundle/
 .jekyll-metadata
 .jekyll-cache
 .sass-cache
