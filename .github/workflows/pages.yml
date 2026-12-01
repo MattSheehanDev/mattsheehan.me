@@ -1,0 +1,75 @@
+# Build the Jekyll site and publish it to GitHub Pages.
+# The repository Pages source has to be GitHub Actions (build_type: workflow).
+# Same shape as MattSheehanDev/iorek-forges-ai: configure-pages, upload the
+# _site artifact (including the CNAME), then actions/deploy-pages.
+
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # solargraph and jekyll-compose are editor/authoring tools.
+      BUNDLE_WITHOUT: development
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      # Autoprefixer runs through ExecJS and needs a Node binary.
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Build with Jekyll
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      # Jekyll does not copy dotfiles, so write .nojekyll here. Rewrite CNAME
+      # as well so the published artifact always claims mattsheehan.dev.
+      - name: Add Pages metadata
+        run: |
+          printf 'mattsheehan.dev\n' > _site/CNAME
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

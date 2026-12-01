@@ -44,16 +44,14 @@ title: Matt Sheehan
     </ul>
 
 
-    {% if paginator.previous_page %}
-    <div class="page-nav space-between">
+    {% if paginator.previous_page or paginator.next_page %}
+    <div class="page-nav {% if paginator.previous_page and paginator.next_page %}space-between{% elsif paginator.next_page %}flex-end{% endif %}">
+        {% if paginator.previous_page %}
         <a href="{{ paginator.previous_page_path }}" title="Previous page">← previous</a>
+        {% endif %}
         {% if paginator.next_page %}
         <a href="{{ paginator.next_page_path }}" title="Next page">next →</a>
         {% endif %}
-    </div>
-    {% else %}
-    <div class="page-nav flex-end">
-        <a href="{{ paginator.next_page_path }}" title="Next page">next →</a>
     </div>
     {% endif %}
 

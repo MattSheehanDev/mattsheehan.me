@@ -22,7 +22,21 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
-exclude: [Gemfile, README.md, legacy, deploy, node_modules, yarn.lock, package.json]
+# proposals/ is a set of unpublished design studies. They stay in the repo
+# and are left out of the public site.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - legacy
+  - deploy
+  - node_modules
+  - yarn.lock
+  - package.json
+  - proposals
+  - mise.toml
+  - vendor
+  - .bundle
 
 # pager: 5
 # pager_path: "journal/page"
@@ -42,14 +56,15 @@ title: Matthew Sheehan
 author: "Matt Sheehan"
 tagline: "Web home of Matt Sheehan"
 description: ""
-url: https://mattsheehan.me
+url: https://mattsheehan.dev
+baseurl: ""
 twitter:
   username: MattSheehanDev
   card: summary
 social:
   name: Matt Sheehan
   links:
-    - https://www.github.com/sheehamj13
+    - https://github.com/MattSheehanDev
     - https://www.linkedin.com/in/matt-sheehan-4b209259/
     - https://app.thestorygraph.com/profile/matthewsheehan
     - https://twitter.com/MattSheehanDev
@@ -63,6 +78,13 @@ social:
 # lessc: "node /usr/local/bin/lessc"
 # lessc: "./node_modules/less/bin/lessc"
 css_dest: assets/css
+
+# Dart Sass still compiles @import. Silence the deprecation until the
+# partials move to @use. The warning is not a build failure.
+sass:
+  quiet_deps: true
+  silence_deprecations:
+    - import
 
 ## Don't use system-wide ts installation
 # tsc: "tsc"
